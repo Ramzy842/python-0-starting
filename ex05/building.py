@@ -1,11 +1,12 @@
 import sys
 
+
 def get_chars_count(txt: str) -> dict:
     """Calculate the count of characters present in text.
-    
+
     Args:
         txt (str): the text to process
-        
+
     Returns:
         dict with the keys: uppercase, lowercase, punctuation, space, digit
     """
@@ -33,6 +34,7 @@ def get_chars_count(txt: str) -> dict:
         "digit": dig
     }
 
+
 def is_punc(c: str) -> bool:
     """Check if a character is a standard punctuation symbol.
 
@@ -45,17 +47,24 @@ def is_punc(c: str) -> bool:
     pun_set = "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~"
     return c in pun_set
 
-def main():
-    """Parse command line arguments or user input to count and display character types.
 
-    This function serves as the entry point for the autonomous program that analyzes text.
-    It accepts a single text argument via the command line. If no argument is provided, it falls
-    back to interactive console input. If too many arguments are provided, it terminates
+def main():
+    """Parse command line arguments or user input
+        to count and display character types.
+
+    This function serves as the entry point
+    for the autonomous program that analyzes text.
+    It accepts a single text argument via the command line.
+    If no argument is provided, it falls
+    back to interactive console input.
+    If too many arguments are provided, it terminates
     with an error.
 
     Raises:
-        AssertionError: If more than one command line argument is passed to the script.
-        SystemExit: Terminate with status code 1 upon catching an AssertionError.
+        AssertionError: If more than one command line
+            argument is passed to the script.
+        SystemExit: Terminate with status code 1
+            upon catching an AssertionError.
     """
     try:
         if len(sys.argv) > 2:
@@ -77,6 +86,7 @@ def main():
         sys.exit(1)
     except KeyboardInterrupt:
         pass
+
 
 if __name__ == "__main__":
     main()
