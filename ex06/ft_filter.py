@@ -1,22 +1,28 @@
-# args: function , iterable
-# output: apply function on iterable
-# iterable types:  list, dict, tuple, and set
-
 def ft_filter(fn, iterable):
+    """ Return an iterator yielding those items of iterable for which function(item)
+        is true. If function is None, return the items that are true. """
     if fn is None:
-        it = iter([x for x in iterable if bool(x) is True])
-        return it
-    for item in iterable:
-        if fn(item):
-            yield item
+        return iter([x for x in iterable if x])
+    return iter([x for x in iterable if fn(x)])
+
+ft_filter.__doc__ = filter.__doc__
 
 def is_even(number):
-    return number % 2 == 0
+    return number is not None and number % 2 == 0
 
-tmp = is_even
+
+original = filter( is_even, [None, 0, 1, 2, 3, 4, 5])
+my_filter = ft_filter(is_even, [None, 0, 1, 2, 3, 4, 5])
+
+print(next(original))
+print(next(my_filter))
+print(next(original))
+print(next(my_filter))
+print(next(original))
+print(next(my_filter))
+print(next(original))
+print(next(my_filter))
+
+
 print(filter.__doc__)
-numbers = [0, 1, 2, 0, 3]
-res = filter(tmp, numbers)
-my_filter = ft_filter(tmp, numbers)
-print(list(res))
-print(list(my_filter))
+print(ft_filter.__doc__)
