@@ -1,9 +1,10 @@
 from typing import Any
 
+
 def all_thing_is_obj(object: Any) -> int:
     if object is None:
         return
-    types = { 
+    types = {
             list: "List",
             tuple: "Tuple",
             set: "Set",
